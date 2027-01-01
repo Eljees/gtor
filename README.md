@@ -95,11 +95,11 @@ $ cargo run -p gtor-macro-example
 
 Pass the inputs once when you call the generator function. They can affect which values are yielded, but the `yield_type` and the function's return type determine what you get when you advance the pinned generator:
 
-| With `yield_type = Y` | How to advance | What you get |
-| --- | --- | --- |
-| No return type or `-> ()` | `for` or `.next()` | Items of type `Y` |
-| `-> R` (a final result) | `for` or `.next()` | Items of type `GeneratorItem<Y, R>`: a `Yield` per value, then one `Return` |
-| `-> !` | `.as_mut().next_value()` | A `Y` on each call, with no final result |
+| With `yield_type = Y`     | How to advance           | What you get                                                                |
+|---------------------------|--------------------------|-----------------------------------------------------------------------------|
+| No return type or `-> ()` | `for` or `.next()`       | Items of type `Y`                                                           |
+| `-> R` (a final result)   | `for` or `.next()`       | Items of type `GeneratorItem<Y, R>`: a `Yield` per value, then one `Return` |
+| `-> !`                    | `.as_mut().next_value()` | A `Y` on each call, with no final result                                    |
 
 Pinning keeps the generator's future in place between calls. Use `pin!` to iterate locally without allocating a box. Use `Box::pin` if you want to move the pinned handle out of the current scope, for example to return an iterator. Boxing a generator does not extend the lifetimes of inputs it borrows.
 
